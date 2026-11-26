@@ -9,4 +9,4 @@ class Cliente (models.Model):
     telefone = models.CharField(max_length = 20, unique = True)
     cpf = models.CharField(max_length= 11, blank = False, unique = True)
     email = models.EmailField(unique = False)
-    temVC = models.BooleanField()
+    temVC = models.BooleanField(default = False)
