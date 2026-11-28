@@ -18,6 +18,12 @@ class Cliente (models.Model):
     
 class ValeCompras (models.Model):
     loja = models.ForeignKey(Lojas, on_delete=models.CASCADE)
-    dataEXPD = models.DateField(blank = False, timezone = True)
+    dataEXPD = models.DateField(blank = False, timezone = True, auto_now_add = True)
     cliente = models.OneToOneField(Cliente, on_delete=models.CASCADE)
+    # dataEXPD = data de expedição do vale compras | cpfCliente = CPF do cliente que recebeu o vale compras
+    
+class DistribuicaoVC (models.Model):
+    loja = models.ForeignKey(Lojas, on_delete=models.CASCADE)
+    dataEXPD = models.DateField(blank = False, timezone = True, auto_now_add = True)
+    quantidade = models.PositiveIntegerField(blank = True)
     # dataEXPD = data de expedição do vale compras | cpfCliente = CPF do cliente que recebeu o vale compras
