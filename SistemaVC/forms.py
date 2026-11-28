@@ -46,12 +46,3 @@ class LojasForm(forms.ModelForm):
         model = Lojas
         fields = ['nome', 'totalR', 'qntVC', 'totalVC']
         # totalR = total em R$ | VC = Vale Compras | qntVC = quantidade de VC | totalVC = total em VC
-        
-        
-        
-        
-class ValeComprasForm(forms.ModelForm):
-    class Meta:
-        model = ValeCompras
-        fields = ['loja', 'dataEXPD', 'cpfCliente']
-        # dataEXPD = data de expedição do vale compras | cpfCliente = CPF do cliente que recebeu o vale compras
