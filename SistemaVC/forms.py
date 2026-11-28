@@ -1,5 +1,5 @@
 from django import forms
-from .models import Lojas, Cliente, distribuicaoVC
+from .models import Lojas, Cliente, DistribuicaoVC
 
 
 
@@ -51,5 +51,5 @@ class LojasForm(forms.ModelForm):
 
 class DistribuicaoVCForm(forms.ModelForm):
     class Meta:
-        model = distribuicaoVC
+        model = DistribuicaoVC
         fields = ['loja', 'quantidade']

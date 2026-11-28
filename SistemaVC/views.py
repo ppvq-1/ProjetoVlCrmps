@@ -1,6 +1,6 @@
 from django.shortcuts import render
-from .models import Lojas, Cliente, ValeCompras
-from .forms import ClienteForm, LojasForm, ValeComprasForm
+from .models import Lojas, Cliente, ValeCompras, DistribuicaoVC
+from .forms import ClienteForm, LojasForm, DistribuicaoVCForm
 import random
 from django.db import transaction
 from django.db.models import Count, Q
@@ -43,12 +43,13 @@ def atribuir_vale(cliente):
     if cliente.temVC == True:
         raise ValueError("Cliente já possui um vale compras.")
 
-    timezone.activate(timezone.get_current_timezone())
-    timezone.localdate()
+    hoje = timezone.localdate()
 
-    # STEP 2: get today's DistribuicaoDiaria rows (filter by data=hoje).
-    # Hint: select_related('loja') avoids extra queries later.
+    distribuicoes_hoje = DistribuicaoVC.objects.filter(dataEXPD=hoje).select_related('loja')
 
+    distribuicoes_hoje.objects.filter().count()
+    
+    for 
     # STEP 3: for each of those rows, work out how many coupons the store
     # has already issued today.
     # Hint: Count('...', filter=Q(...)) on the Lojas side, or count
