@@ -1,7 +1,5 @@
 from django import forms
 from .models import Lojas, Cliente, ValeCompras
-from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.models import User
 
 
 
@@ -22,9 +20,24 @@ class ClienteForm(forms.ModelForm):
     
     def clean_email(self):
         email = self.cleaned_data.get('email')
-        if Perfil.objects.filter(email = email).exists():
-            raise forms.ValidationError('Email registrado a outro usuario')
+        if Cliente.objects.filter(email = email).exists():
+            raise forms.ValidationError('Email já registtrado a outro cliente')
         return email
+    
+    def clean_cpf(self):
+        cpf = self.cleaned_data.get('cpf')
+        cpf_digits = ''.join(char for char in cpf if char.isdigit())
+        
+        if len(cpf_digits) != 11:
+            raise forms.ValidationError('CPF deve conter exatamente 11 digitos')
+        
+        if all(x == cpf_digits[0] for x in cpf_digits):
+            raise forms.ValidationError('este CPF é inválido.')
+        
+        if Cliente.objects.filter(cpf = cpf_digits).exists():
+            raise forms.ValidationError('CPF já registrado a outro cliente')
+        
+        return cpf_digits
     
     
         
