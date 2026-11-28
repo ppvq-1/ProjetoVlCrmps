@@ -5,30 +5,27 @@ from .forms import ClienteForm, LojasForm, ValeComprasForm
 def home_view(request):
     return render(request, 'home.html')
 
-def cadastro(request, tipo):
-    if tipo == 'cliente':
-        form = ClienteForm(request.POST or None)
+def cadastro_cliente(request, tipo):
+    if request.method == 'POST':
+        form = ClienteForm(request.POST)
         if form.is_valid():
             form.save()
             return render(request, 'cadastro_sucesso.html', {'tipo': tipo})
-        return render(request, 'cadastro_cliente.html', {'form': form})
-    
-    elif tipo == 'loja':
-        form = LojasForm(request.POST or None)
-        if form.is_valid():
-            form.save()
-            return render(request, 'cadastro_sucesso.html', {'tipo': tipo})
-        return render(request, 'cadastro_loja.html', {'form': form})
-    
-    elif tipo == 'vale_compras':
-        form = ValeComprasForm(request.POST or None)
-        if form.is_valid():
-            form.save()
-            return render(request, 'cadastro_sucesso.html', {'tipo': tipo})
-        return render(request, 'cadastro_vale_compras.html', {'form': form})
-    
     else:
-        return render(request, 'erro_tipo_invalido.html')
+        form = ClienteForm()
+    return render(request, 'cadastro_cliente.html', {'form': form, 'tipo': tipo})
+    
+    
+def cadastro_loja(request, tipo):
+    if request.method == 'POST':
+        form = LojasForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return render(request, 'cadastro_sucesso.html', {'tipo': tipo})
+    else:
+        form = LojasForm()
+    return render(request, 'cadastro_loja.html', {'form': form, 'tipo': tipo})
+    
     
 def listar_lojas(request):
     lojas = Lojas.objects.all()

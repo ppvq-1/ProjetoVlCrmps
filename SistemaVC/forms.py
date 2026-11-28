@@ -1,5 +1,5 @@
 from django import forms
-from .models import Lojas, Cliente, ValeCompras
+from .models import Lojas, Cliente
 
 
 
