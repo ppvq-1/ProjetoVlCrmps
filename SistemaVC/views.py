@@ -14,7 +14,10 @@ def cadastro_cliente(request, tipo):
     else:
         form = ClienteForm()
     return render(request, 'cadastro_cliente.html', {'form': form, 'tipo': tipo})
-    
+
+def processo_VC(request):
+    if clientes := Cliente.objects.filter(temVC=True):
+        return render(request, 'processo_VC.html', {'clientes': clientes})
     
 def cadastro_loja(request, tipo):
     if request.method == 'POST':

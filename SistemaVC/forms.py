@@ -16,7 +16,7 @@ class ClienteForm(forms.ModelForm):
     
     class Meta:
         model = Cliente
-        fields = ['nome', 'telefone', 'cpf', 'email', 'cidade', 'temVC']
+        fields = ['nome', 'telefone', 'cpf', 'email', 'cidade']
     
     def clean_email(self):
         email = self.cleaned_data.get('email')
