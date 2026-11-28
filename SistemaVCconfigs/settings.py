@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'SistemaVC.apps.SistemavcConfig',
+    'SistemaVC.apps',
 ]
 
 MIDDLEWARE = [
