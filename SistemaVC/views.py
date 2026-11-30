@@ -46,17 +46,13 @@ def atribuir_vale(cliente):
     hoje = timezone.localdate()
 
     distribuicoes_hoje = DistribuicaoVC.objects.filter(dataEXPD=hoje).select_related('loja')
-
-    distribuicoes_hoje.objects.filter().count()
     
-    for 
-    # STEP 3: for each of those rows, work out how many coupons the store
-    # has already issued today.
-    # Hint: Count('...', filter=Q(...)) on the Lojas side, or count
-    # ValeCompras filtered by loja and dataEXPD=hoje.
-
-    # STEP 4: keep only the stores where
-    # (quantidade - issued today) > 0. These are the stores "still alive".
+    lojas_vivas = []
+    
+    for D in distribuicoes_hoje:
+        issued_today = ValeCompras.objects.filter(loja=D.loja, dataEXPD=hoje).count()
+        if D.quantidade - issued_today > 0:
+            lojas_vivas.append((D.loja, issued_today))
 
     # STEP 5: if nothing is left, raise SemValesDisponiveis.
 
