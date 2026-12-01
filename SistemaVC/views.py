@@ -6,6 +6,9 @@ from django.db import transaction
 from django.db.models import Count, Q
 from django.utils import timezone
 
+class SemValesDisponiveis(Exception):
+    pass
+
 def home_view(request):
     return render(request, 'home.html')
 
@@ -13,8 +16,14 @@ def cadastro_cliente(request, tipo):
     if request.method == 'POST':
         form = ClienteForm(request.POST)
         if form.is_valid():
-            form.save()
-            return render(request, 'cadastro_sucesso.html', {'tipo': tipo})
+            try:
+                with transaction.atomic():
+                    cliente = form.save()
+                    atribuir_vale(cliente)
+            except SemValesDisponiveis:
+                form.add_error(None, "Nenhuma loja com vales disponíveis hoje.")
+            else:
+                return render(request, 'cadastro_sucesso.html', {'tipo': tipo})
     else:
         form = ClienteForm()
     return render(request, 'cadastro_cliente.html', {'form': form, 'tipo': tipo})
@@ -53,19 +62,19 @@ def atribuir_vale(cliente):
         issued_today = ValeCompras.objects.filter(loja=D.loja, dataEXPD=hoje).count()
         if D.quantidade - issued_today > 0:
             lojas_vivas.append((D.loja, issued_today))
+        
+    if not lojas_vivas:
+        raise SemValesDisponiveis("Nenhuma loja com vales disponíveis hoje.")
 
-    # STEP 5: if nothing is left, raise SemValesDisponiveis.
-
-    # STEP 6: find the smallest "issued today" number among the survivors.
-
-    # STEP 7: keep only the stores that have that smallest number.
-    # These are the candidates for this round.
-
-    # STEP 8: pick one with random.choice(candidates).
-
-    # STEP 9: create the ValeCompras (loja=chosen, cliente=cliente).
-
-    # STEP 10: set cliente.temVC = True and save it.
-
-    # STEP 11: return the chosen store (or the voucher) to the view.
-    pass
+    smallest = min(issued_today for _, issued_today in lojas_vivas)
+    candidates = []
+    
+    for loja, issued_today in lojas_vivas:
+        if issued_today == smallest:
+            candidates.append(loja)
+            
+    chosen  = random.choice(candidates)  
+    
+    vale = ValeCompras.objects.create(loja=chosen, cliente=cliente)
+    cliente.temVC = True
+    return vale
