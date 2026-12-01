@@ -23,7 +23,7 @@ def cadastro_cliente(request, tipo):
             except SemValesDisponiveis:
                 form.add_error(None, "Nenhuma loja com vales disponíveis hoje.")
             else:
-                return render(request, 'cadastro_sucesso.html', {'tipo': tipo})
+                return render(request, 'cadastro_sucesso.html', {'tipo': tipo, 'vale': vale})
     else:
         form = ClienteForm()
     return render(request, 'cadastro_cliente.html', {'form': form, 'tipo': tipo})
@@ -78,5 +78,4 @@ def atribuir_vale(cliente):
     vale = ValeCompras.objects.create(loja=chosen, cliente=cliente)
     cliente.temVC = True
     cliente.save(update_fields=['temVC'])
-    
     return vale

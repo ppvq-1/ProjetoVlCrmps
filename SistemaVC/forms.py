@@ -4,15 +4,7 @@ from .models import Lojas, Cliente, DistribuicaoVC
 
 
 
-SIM_NAO = [(True, 'Sim'), (False, 'Não')]
-
-
-
-
 class ClienteForm(forms.ModelForm):
-    
-    temVC = forms.ChoiceField(choices=SIM_NAO, widget=forms.RadioSelect)
-    # temVC = tem vale compras
     
     class Meta:
         model = Cliente
@@ -44,7 +36,7 @@ class ClienteForm(forms.ModelForm):
 class LojasForm(forms.ModelForm):
     class Meta:
         model = Lojas
-        fields = ['nome', 'totalR', 'qntVC', 'totalVC']
+        fields = ['nome', 'totalR', 'totalVC']
         # totalR = total em R$ | VC = Vale Compras | qntVC = quantidade de VC | totalVC = total em VC
 
 
