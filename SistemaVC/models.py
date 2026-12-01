@@ -1,3 +1,4 @@
+from time import timezone
 from django.db import models
 
 class Lojas (models.Model):
@@ -16,13 +17,20 @@ class Cliente (models.Model):
     # temVC = tem vale compras
     
 class ValeCompras (models.Model):
-    loja = models.ForeignKey(Lojas, on_delete=models.CASCADE)
-    dataEXPD = models.DateField(blank = False, auto_now_add = True)
-    cliente = models.OneToOneField(Cliente, on_delete=models.CASCADE)
+    loja = models.ForeignKey(Lojas, on_delete=models.PROTECT)
+    dataEXPD = models.DateField(default=timezone.localdate, editable=False)
+    cliente = models.OneToOneField(Cliente, on_delete=models.PROTECT)
     # dataEXPD = data de expedição do vale compras | cpfCliente = CPF do cliente que recebeu o vale compras
     
 class DistribuicaoVC (models.Model):
-    loja = models.ForeignKey(Lojas, on_delete=models.CASCADE)
-    dataEXPD = models.DateField(blank = False, auto_now_add = True)
+    loja = models.ForeignKey(Lojas, on_delete=models.PROTECT)
+    dataEXPD = models.DateField(default=timezone.localdate)
     quantidade = models.PositiveIntegerField()
     # dataEXPD = data de expedição do vale compras | cpfCliente = CPF do cliente que recebeu o vale compras
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['loja', 'dataEXPD'],
+                name='uma_distribuicao_por_loja_por_dia',
+            ),
+        ]

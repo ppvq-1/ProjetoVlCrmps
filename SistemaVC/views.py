@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from .models import Lojas, Cliente, ValeCompras, DistribuicaoVC
-from .forms import ClienteForm, LojasForm, DistribuicaoVCForm
+from .forms import ClienteForm, LojasForm
 import random
 from django.db import transaction
 from django.db.models import Count, Q
@@ -19,7 +19,7 @@ def cadastro_cliente(request, tipo):
             try:
                 with transaction.atomic():
                     cliente = form.save()
-                    atribuir_vale(cliente)
+                    vale =atribuir_vale(cliente)
             except SemValesDisponiveis:
                 form.add_error(None, "Nenhuma loja com vales disponíveis hoje.")
             else:

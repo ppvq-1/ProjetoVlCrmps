@@ -2,9 +2,8 @@ from django import forms
 from .models import Lojas, Cliente, DistribuicaoVC
 
 
-
-
 class ClienteForm(forms.ModelForm):
+
     
     class Meta:
         model = Cliente
@@ -38,7 +37,6 @@ class LojasForm(forms.ModelForm):
         model = Lojas
         fields = ['nome', 'totalR', 'totalVC']
         # totalR = total em R$ | VC = Vale Compras | qntVC = quantidade de VC | totalVC = total em VC
-
 
 
 class DistribuicaoVCForm(forms.ModelForm):
