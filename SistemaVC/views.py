@@ -77,4 +77,6 @@ def atribuir_vale(cliente):
     
     vale = ValeCompras.objects.create(loja=chosen, cliente=cliente)
     cliente.temVC = True
+    cliente.save(update_fields=['temVC'])
+    
     return vale
